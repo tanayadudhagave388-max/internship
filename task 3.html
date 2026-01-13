@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2, #43cea2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    display: flex;
+    border-radius: 18px;
+    overflow: hidden;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* LEFT */
+.left {
+    width: 50%;
+    padding: 70px;
+    color: #fff;
+}
+
+.left h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.left p {
+    font-size: 15px;
+    color: #e0e0ff;
+    line-height: 1.6;
+}
+
+/* RIGHT */
+.right {
+    width: 50%;
+    padding: 70px;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+}
+
+.right h2 {
+    margin-bottom: 20px;
+}
+
+/* SOCIAL BUTTONS */
+.social-login button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.2s;
+}
+
+.social-login button:hover {
+    transform: scale(1.03);
+}
+
+.google { background: linear-gradient(45deg, #ff416c, #ff4b2b); }
+.facebook { background: linear-gradient(45deg, #3b5998, #4b70dd); }
+.github { background: linear-gradient(45deg, #232526, #414345); }
+
+.divider {
+    text-align: center;
+    margin: 15px 0;
+    color: #ddd;
+}
+
+/* INPUTS */
+.input-group {
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 42px 12px 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.85);
+    font-size: 14px;
+}
+
+.eye {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #555;
+}
+
+.error {
+    font-size: 12px;
+    color: #ffb3b3;
+    margin-top: 4px;
+    display: none;
+}
+
+/* SUBMIT */
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: linear-gradient(45deg, #43cea2, #185a9d);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #fff;
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+}
+
+.submit-btn:hover {
+    box-shadow: 0 0 15px #43cea2;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+}
+
+.popup-box h3 {
+    color: #28a745;
+}
+
+.popup-box button {
+    margin-top: 15px;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #43cea2;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .left, .right {
+        width: 100%;
+        padding: 40px;
+    }
+    .left h1 {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h1>Welcome<br>Back</h1>
+        <p>
+            Login to continue exploring a modern, clean and secure platform
+            with beautiful design.
+        </p>
+    </div>
+
+    <div class="right">
+        <h2>Sign in</h2>
+
+        <div class="social-login">
+            <button class="google">Sign in with Google</button>
+            <button class="facebook">Sign in with Facebook</button>
+            <button class="github">Sign in with GitHub</button>
+        </div>
+
+        <div class="divider">— OR —</div>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email Address">
+                <div class="error" id="emailError">Enter a valid email</div>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password">
+                <span class="eye" onclick="togglePassword('password')">👁</span>
+                <div class="error" id="passwordError">Minimum 6 characters</div>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="confirmPassword" placeholder="Confirm Password">
+                <span class="eye" onclick="togglePassword('confirmPassword')">👁</span>
+                <div class="error" id="confirmError">Passwords do not match</div>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign in now</button>
+
+        </form>
+    </div>
+
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h3>Submitted Successfully!</h3>
+        <p>Login completed.</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
+
+const emailError = document.getElementById("emailError");
+const passwordError = document.getElementById("passwordError");
+const confirmError = document.getElementById("confirmError");
+const popup = document.getElementById("popup");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    if (!email.value.includes("@")) {
+        emailError.style.display = "block";
+        valid = false;
+    } else emailError.style.display = "none";
+
+    if (password.value.length < 6) {
+        passwordError.style.display = "block";
+        valid = false;
+    } else passwordError.style.display = "none";
+
+    if (password.value !== confirmPassword.value || confirmPassword.value === "") {
+        confirmError.style.display = "block";
+        valid = false;
+    } else confirmError.style.display = "none";
+
+    if (valid) {
+        popup.style.display = "flex";
+        form.reset();
+    }
+});
+
+function closePopup() {
+    popup.style.display = "none";
+}
+
+function togglePassword(id) {
+    const field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>
